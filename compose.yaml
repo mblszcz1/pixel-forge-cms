@@ -1,0 +1,78 @@
+# Konfiguracja infrastruktury Pixel Forge CMS
+
+services:
+
+  # Kontener systemu zarządzania treścią Ghost
+  ghost:
+    image: ghost:6
+    restart: unless-stopped
+
+    # Dostęp do CMS wyłącznie z lokalnego komputera
+    ports:
+      - "127.0.0.1:2368:2368"
+
+    # Konfiguracja aplikacji i połączenia z bazą danych
+    environment:
+      NODE_ENV: production
+      url: ${GHOST_URL}
+      database__client: mysql
+      database__connection__host: db
+      database__connection__user: ${MYSQL_USER}
+      database__connection__password: ${MYSQL_PASSWORD}
+      database__connection__database: ${MYSQL_DATABASE}
+
+    # Trwałe przechowywanie treści CMS
+    volumes:
+      - ghost_content:/var/lib/ghost/content
+
+    # Uruchomienie Ghost po przygotowaniu bazy danych
+    depends_on:
+      db:
+        condition: service_healthy
+
+    networks:
+      - cms_network
+
+    # Podstawowe zabezpieczenie kontenera
+    security_opt:
+      - no-new-privileges:true
+
+  # Kontener bazy danych MySQL
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+
+    # Dane dostępowe pobierane z pliku .env
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+
+    # Trwałe przechowywanie danych bazy
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+    # Sprawdzanie gotowości bazy danych
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 30s
+
+    networks:
+      - cms_network
+
+    security_opt:
+      - no-new-privileges:true
+
+# Definicja nazwanych wolumenów
+volumes:
+  ghost_content:
+  mysql_data:
+
+# Dedykowana sieć kontenerowa
+networks:
+  cms_network:
+    driver: bridge

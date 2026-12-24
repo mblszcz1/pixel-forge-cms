@@ -1,0 +1,19 @@
+# Dane poufne i hasla
+.env
+
+# Pliki kopii zapasowych
+*.sql
+backups/
+
+# Pliki systemowe
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Konfiguracja edytorow
+.vscode/
+.zed/
+
+# Pliki tymczasowe
+*.tmp
+*.log

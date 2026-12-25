@@ -3,6 +3,7 @@
 
 # Pliki kopii zapasowych
 *.sql
+*.tar.gz
 backups/
 
 # Pliki systemowe

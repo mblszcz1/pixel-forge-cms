@@ -21,14 +21,26 @@ services:
       database__connection__password: ${MYSQL_PASSWORD}
       database__connection__database: ${MYSQL_DATABASE}
 
+      # Konfiguracja lokalnego serwera pocztowego SMTP
+      mail__transport: SMTP
+      mail__from: "Pixel Forge Studio <newsletter@pixelforge.test>"
+      mail__options__host: mailpit
+      mail__options__port: 1025
+      mail__options__secure: "false"
+
     # Trwałe przechowywanie treści CMS
     volumes:
       - ghost_content:/var/lib/ghost/content
 
-    # Uruchomienie Ghost po przygotowaniu bazy danych
+      # Udostępnienie własnego motywu Pixel Forge Studio
+      - ./pixel-forge:/var/lib/ghost/content/themes/pixel-forge
+
+    # Uruchomienie Ghost po przygotowaniu pozostałych usług
     depends_on:
       db:
         condition: service_healthy
+      mailpit:
+        condition: service_started
 
     networks:
       - cms_network
@@ -67,10 +79,35 @@ services:
     security_opt:
       - no-new-privileges:true
 
+  # Kontener lokalnego serwera pocztowego Mailpit
+  mailpit:
+    image: axllent/mailpit:latest
+    restart: unless-stopped
+
+    # Dostęp do skrzynki pocztowej z lokalnego komputera
+    ports:
+      - "127.0.0.1:8025:8025"
+
+    # Konfiguracja przechowywania wiadomości testowych
+    environment:
+      MP_DATABASE: /data/mailpit.db
+
+    # Trwałe przechowywanie wiadomości pocztowych
+    volumes:
+      - mailpit_data:/data
+
+    networks:
+      - cms_network
+
+    # Podstawowe zabezpieczenie kontenera
+    security_opt:
+      - no-new-privileges:true
+
 # Definicja nazwanych wolumenów
 volumes:
   ghost_content:
   mysql_data:
+  mailpit_data:
 
 # Dedykowana sieć kontenerowa
 networks:

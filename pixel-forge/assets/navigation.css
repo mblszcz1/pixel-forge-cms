@@ -1,0 +1,166 @@
+
+/* ==================================================
+   NAWIGACJA DODATKOWA – PIXEL FORGE STUDIO
+   ================================================== */
+
+/* Domyślnie ukrywamy dodatkowe menu komputerowe */
+
+.pf-desktop-menu {
+    display: none;
+}
+
+/* ==================================================
+   1. NAWIGACJA W WERSJI KOMPUTEROWEJ
+   ================================================== */
+
+@media (min-width: 1025px) {
+
+    /* Ukrycie dodatkowych pozycji w głównym menu */
+
+    .gh-navigation-menu .nav-studio,
+    .gh-navigation-menu .nav-strona-studia,
+    .gh-navigation-menu .nav-kontakt {
+        display: none;
+    }
+
+    /* Kontener dodatkowego menu */
+
+    .pf-desktop-menu {
+        display: block;
+        position: relative;
+        flex-shrink: 0;
+        margin-left: 16px;
+    }
+
+    /* Przycisk hamburger menu */
+
+    .pf-menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        color: inherit;
+        cursor: pointer;
+        list-style: none;
+        border-radius: 8px;
+    }
+
+    /* Usunięcie domyślnego znacznika elementu details */
+
+    .pf-menu-toggle::-webkit-details-marker {
+        display: none;
+    }
+
+    /* Rozmiar ikony hamburger menu */
+
+    .pf-menu-toggle svg {
+        width: 26px;
+        height: 26px;
+    }
+
+    /* Efekt po najechaniu kursorem */
+
+    .pf-menu-toggle:hover {
+        color: #a78bfa;
+    }
+
+    .pf-menu-toggle:focus-visible {
+        outline: 2px solid #a78bfa;
+        outline-offset: 4px;
+    }
+
+    /* Wygląd rozwijanego menu */
+
+    .pf-dropdown-menu {
+        position: absolute;
+        top: calc(100% + 12px);
+        right: 0;
+        min-width: 200px;
+        padding: 12px;
+        background-color: #7c3aed;
+        border: 1px solid #a78bfa;
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        z-index: 1000;
+    }
+
+    /* Odnośniki wewnątrz rozwijanego menu */
+
+    #gh-navigation .pf-dropdown-menu a {
+        display: block;
+        padding: 12px 16px;
+        color: #ffffff !important;
+        font-weight: 600;
+        text-decoration: none;
+        border-radius: 6px;
+        white-space: nowrap;
+        transition: background-color 0.2s ease;
+    }
+
+    /* Efekt interakcji z odnośnikami */
+
+    #gh-navigation .pf-dropdown-menu a:hover,
+    #gh-navigation .pf-dropdown-menu a:focus-visible {
+        background-color: #5b21b6;
+        color: #ffffff !important;
+    }
+
+    #gh-navigation .pf-dropdown-menu a:focus-visible {
+        outline: 2px solid #ffffff;
+        outline-offset: 2px;
+    }
+}
+
+/* ==================================================
+   2. NAWIGACJA NA TELEFONACH I TABLETACH
+   ================================================== */
+
+@media (max-width: 1024px) {
+
+    /* Zachowanie oryginalnego menu mobilnego Ghost */
+
+    .pf-desktop-menu {
+        display: none;
+    }
+}
+
+/* ==================================================
+   3. KOLORYSTYKA NAPISU GŁÓWNEGO NA BANERZE
+   ================================================== */
+
+/* Jasnofioletowy napis i cień poprawiający czytelność */
+
+.gh-header-title {
+    color: #ffffff !important;
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.85);
+}
+
+/* ==================================================
+   4. POZYCJONOWANIE NAGŁÓWKA STRONY GŁÓWNEJ
+   ================================================== */
+
+
+
+   @media (min-width: 1025px) {
+
+       .gh-header-title {
+           transform: translateY(-100px);
+           text-align: center;
+       }
+   }
+
+   /* ==================================================
+      5. POZYCJONOWANIE NAGŁÓWKA STRONY GŁÓWNEJ
+      ================================================== */
+
+   @media (min-width: 1025px) {
+
+       /* Wyrównanie odstępów nad i pod napisem */
+
+       .gh-header.is-classic .gh-header-title {
+           transform: translateY(-56px);
+           text-align: center;
+       }
+   }
+/* KONIEC ARKUSZA STYLÓW NAWIGACJI */

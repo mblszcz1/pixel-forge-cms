@@ -1,0 +1,134 @@
+{{!-- ==================================================
+     NAWIGACJA GŁÓWNA – PIXEL FORGE STUDIO
+     ================================================== --}}
+
+<header id="gh-navigation" class="gh-navigation is-{{#match navigationLayout "Logo on the left"}}left-logo{{else match navigationLayout "Stacked"}}stacked{{else}}middle-logo{{/match}}{{#match @custom.header_and_footer_color "Accent color"}} has-accent-color{{/match}} gh-outer">
+
+    <div class="gh-navigation-inner gh-inner">
+
+        {{!-- 1. Logo studia i nawigacja mobilna --}}
+
+        <div class="gh-navigation-brand">
+
+            <a class="gh-navigation-logo is-title" href="{{@site.url}}">
+
+                {{#if @site.logo}}
+                    <img src="{{@site.logo}}" alt="{{@site.title}}">
+                {{else}}
+                    {{@site.title}}
+                {{/if}}
+
+            </a>
+
+            {{!-- Przycisk wyszukiwania --}}
+
+            {{> "search-toggle"}}
+
+            {{!-- Oryginalne hamburger menu dla urządzeń mobilnych --}}
+
+            <button class="gh-burger gh-icon-button" aria-label="{{t "Menu"}}">
+                {{> "icons/burger"}}
+                {{> "icons/close"}}
+            </button>
+
+        </div>
+
+        {{!-- 2. Główne menu nawigacyjne --}}
+
+        <nav class="gh-navigation-menu" aria-label="Nawigacja główna">
+
+            {{navigation}}
+
+            {{#unless @site.members_enabled}}
+                {{#match navigationLayout "Stacked"}}
+                    {{> "search-toggle"}}
+                {{/match}}
+            {{/unless}}
+
+        </nav>
+
+        {{!-- 3. Wyszukiwanie, logowanie i subskrypcja --}}
+
+        <div class="gh-navigation-actions">
+
+            {{#unless @site.members_enabled}}
+
+                {{^match navigationLayout "Stacked"}}
+                    {{> "search-toggle"}}
+                {{/match}}
+
+            {{else}}
+
+                {{> "search-toggle"}}
+
+                <div class="gh-navigation-members">
+
+                    {{#unless @member}}
+
+                        {{#unless @site.members_invite_only}}
+
+                            <a href="#/portal/signin" data-portal="signin">
+                                {{t "Sign in"}}
+                            </a>
+
+                            {{#unless hideSubscribeButton}}
+
+                                <a class="gh-button" href="#/portal/signup" data-portal="signup">
+                                    {{t "Subscribe"}}
+                                </a>
+
+                            {{/unless}}
+
+                        {{else}}
+
+                            <a class="gh-button" href="#/portal/signin" data-portal="signin">
+                                {{t "Sign in"}}
+                            </a>
+
+                        {{/unless}}
+
+                    {{else}}
+
+                        <a class="gh-button" href="#/portal/account" data-portal="account">
+                            {{t "Account"}}
+                        </a>
+
+                    {{/unless}}
+
+                </div>
+
+            {{/unless}}
+
+            {{!-- 4. Dodatkowe hamburger menu dla komputerów --}}
+
+            <details class="pf-desktop-menu">
+
+                {{!-- Przycisk otwierający dodatkową nawigację --}}
+
+                <summary class="pf-menu-toggle" aria-label="Menu dodatkowe">
+                    {{> "icons/burger"}}
+                </summary>
+
+                {{!-- Odnośniki do zewnętrznej strony studia --}}
+
+                <nav class="pf-dropdown-menu" aria-label="Nawigacja dodatkowa">
+
+                    <a href="https://mblszcz1.github.io/pixel-forge-studio/">
+                        Strona studia
+                    </a>
+
+                    <a href="https://mblszcz1.github.io/pixel-forge-studio/kontakt.html">
+                        Kontakt
+                    </a>
+
+                </nav>
+
+            </details>
+
+        </div>
+
+    </div>
+
+</header>
+
+{{!-- KONIEC NAWIGACJI GŁÓWNEJ --}}
